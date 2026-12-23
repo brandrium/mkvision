@@ -20,6 +20,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="msvalidate.01" content="5CABB5A87C28A259FF5A05285A8DB1B0">
+<meta name="naver-site-verification" content="6f1a69c00f2b5b1db277ea46eab2adccff2e4f89">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -281,11 +282,28 @@ table{border-collapse:collapse;width:100%}
 .slot p{color:var(--ink2);font-size:15px}
 .slot ul{margin:14px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
 .fee-note{margin:24px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
-.tables{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+.tbl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:21px;font-weight:800;margin:0 0 20px}
+.tbl-h span{font-size:15px;font-weight:500;color:var(--ink2)}
+.tbl-h ~ .tbl-h{margin-top:56px}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px 6px}
+.tbl .subj-h h4{margin:0;font-size:20px;font-weight:800;color:var(--c)}
+.tbl .flow thead th{border-bottom:1px solid var(--line)}
 .tbl .flow{width:100%;border-collapse:collapse}
-.tbl .flow .num{text-align:right;white-space:nowrap}
-.tbl .flow tbody th{width:auto;white-space:normal}
-.tbl-note{margin-top:14px;font-size:14px;color:var(--ink2)}
+.tbl .flow th,.tbl .flow td{padding:13px 8px}
+.tbl .flow tr>:first-child{padding-left:0}
+.tbl .flow tbody tr:last-child>*{border-bottom:0}
+.tbl .flow tbody th{width:auto;white-space:nowrap}
+.tbl .flow td{color:var(--ink);font-variant-numeric:tabular-nums}
+.tbl .flow .no{color:#a3aab6}
+.tbl-note{margin-top:14px;font-size:15px;color:var(--ink2)}
+.fees{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fee{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px 8px}
+.fee h4{margin:0;font-size:20px;font-weight:800;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.fee ul{list-style:none;margin:0;padding:0}
+.fee li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.fee li:last-child{border-bottom:0}
+.fee b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* 상담 */
 .book{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
@@ -373,7 +391,8 @@ table{border-collapse:collapse;width:100%}
   .news{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec{padding:64px 0}
   .head{grid-template-columns:1fr;margin-bottom:32px}
-  .cls,.method,.book,.loc,.slots,.tables{grid-template-columns:1fr;gap:40px}
+  .cls,.method,.book,.loc,.slots,.tables,.fees{grid-template-columns:1fr;gap:40px}
+  .tables,.fees{gap:16px}
   .ways{grid-template-columns:1fr;gap:16px}
   .slots{gap:16px}
   .method img{aspect-ratio:16/9}
@@ -385,6 +404,10 @@ table{border-collapse:collapse;width:100%}
   .news strong{font-size:16px;margin-top:2px;-webkit-line-clamp:2}
   .news .t{display:none}
   .news time{padding-top:6px;font-size:13px}
+  .tbl,.fee{padding-left:16px;padding-right:16px}
+  .tbl .flow{font-size:15px}
+  .tbl .flow th,.tbl .flow td{padding:11px 5px}
+  .tbl .flow tbody th{white-space:normal;word-break:keep-all}
 }
 @media (max-width:767px){
   .wrap{padding:0 20px}
@@ -543,25 +566,34 @@ table{border-collapse:collapse;width:100%}
       <h2 id="fee-t">시간표·교습비</h2>
       <p>학원은 월–금 15:00–22:00에 운영합니다. 교습비는 교육청에 신고한 금액입니다.</p>
     </div>
+    <h3 class="tbl-h">반별 시간표</h3>
     <div class="tables">
-      <div class="tbl">
-        <table class="flow">
-          <caption>반별 시간표</caption>
+      <div class="tbl en">
+        <div class="subj-h"><h4 id="tt-en">영어</h4></div>
+        <table class="flow" aria-labelledby="tt-en">
           <thead><tr><th scope="col">반</th><th scope="col">월·수</th><th scope="col">화·목</th></tr></thead>
-          <tbody><tr><th scope="row">초등 영어 고학년</th><td><span class="nw">15:00–17:00</span></td><td><span class="nw">15:00–17:00</span>, <span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">초등 영어 저학년</th><td><span class="nw">15:00–16:00</span></td><td><span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">중1 영어</th><td><span class="nw">16:00–18:00</span></td><td><span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">중2 영어</th><td><span class="nw">17:00–19:00</span></td><td><span class="nw">17:00–19:00</span></td></tr><tr><th scope="row">중3 영어</th><td><span class="nw">19:00–21:00</span></td><td><span class="nw">19:00–21:00</span></td></tr><tr><th scope="row">고등 영어</th><td><span class="nw">19:00–22:00</span></td><td>—</td></tr><tr><th scope="row">초등 수학</th><td><span class="nw">15:00–17:00</span></td><td><span class="nw">15:00–17:00</span></td></tr><tr><th scope="row">중등 수학</th><td><span class="nw">17:00–19:00</span></td><td><span class="nw">17:00–19:00</span></td></tr><tr><th scope="row">고등 수학</th><td>—</td><td><span class="nw">19:00–22:00</span></td></tr></tbody>
+          <tbody><tr><th scope="row">초등 고학년</th><td><span class="nw">15:00–17:00</span></td><td><span class="nw">15:00–17:00</span><br><span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">초등 저학년</th><td><span class="nw">15:00–16:00</span></td><td><span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">중1</th><td><span class="nw">16:00–18:00</span></td><td><span class="nw">16:00–18:00</span></td></tr><tr><th scope="row">중2</th><td><span class="nw">17:00–19:00</span></td><td><span class="nw">17:00–19:00</span></td></tr><tr><th scope="row">중3</th><td><span class="nw">19:00–21:00</span></td><td><span class="nw">19:00–21:00</span></td></tr><tr><th scope="row">고등</th><td><span class="nw">19:00–22:00</span></td><td><span class="no">—</span></td></tr></tbody>
         </table>
-        <p class="tbl-note">금요일은 전 학년이 15:00–19:00 중 2시간 등원합니다.</p>
       </div>
-      <div class="tbl">
-        <table class="flow">
-          <caption>과정별 교습비</caption>
-          <thead><tr><th scope="col">과목</th><th scope="col">수업</th><th scope="col">월 교습시간</th><th scope="col">월 교습비</th></tr></thead>
-          <tbody><tr><th scope="row">초등 수학</th><td>주 2회 · 120분</td><td class="num">1,032분</td><td class="num">200,000원</td></tr><tr><th scope="row">초등 수학</th><td>주 3회 · 60분</td><td class="num">774분</td><td class="num">150,000원</td></tr><tr><th scope="row">초등 수학</th><td>주 3회 · 120분</td><td class="num">1,548분</td><td class="num">290,000원</td></tr><tr><th scope="row">중등 수학</th><td>주 3회 · 120분</td><td class="num">1,548분</td><td class="num">320,000원</td></tr><tr><th scope="row">중등 수학</th><td>주 2회 · 120분</td><td class="num">1,032분</td><td class="num">200,000원</td></tr><tr><th scope="row">중등 수학</th><td>주 2회 · 60분</td><td class="num">516분</td><td class="num">70,000원</td></tr><tr><th scope="row">고등 수학</th><td>주 2회 · 180분</td><td class="num">1,548분</td><td class="num">340,000원</td></tr><tr><th scope="row">고등 수학</th><td>주 1회 · 120분</td><td class="num">516분</td><td class="num">100,000원</td></tr><tr><th scope="row">초등 영어</th><td>주 3회 · 120분</td><td class="num">1,548분</td><td class="num">290,000원</td></tr><tr><th scope="row">초등 영어</th><td>주 3회 · 60분</td><td class="num">774분</td><td class="num">150,000원</td></tr><tr><th scope="row">초등 영어</th><td>주 2회 · 120분</td><td class="num">1,032분</td><td class="num">200,000원</td></tr><tr><th scope="row">중등 영어</th><td>주 3회 · 120분</td><td class="num">1,548분</td><td class="num">320,000원</td></tr><tr><th scope="row">중등 영어</th><td>주 2회 · 120분</td><td class="num">1,032분</td><td class="num">200,000원</td></tr><tr><th scope="row">중등 영어</th><td>주 2회 · 60분</td><td class="num">516분</td><td class="num">70,000원</td></tr><tr><th scope="row">고등 영어</th><td>주 1회 · 120분</td><td class="num">516분</td><td class="num">100,000원</td></tr><tr><th scope="row">고등 영어</th><td>주 2회 · 180분</td><td class="num">1,548분</td><td class="num">340,000원</td></tr></tbody>
+      <div class="tbl ma">
+        <div class="subj-h"><h4 id="tt-ma">수학</h4></div>
+        <table class="flow" aria-labelledby="tt-ma">
+          <thead><tr><th scope="col">반</th><th scope="col">월·수</th><th scope="col">화·목</th></tr></thead>
+          <tbody><tr><th scope="row">초등</th><td><span class="nw">15:00–17:00</span></td><td><span class="nw">15:00–17:00</span></td></tr><tr><th scope="row">중등</th><td><span class="nw">17:00–19:00</span></td><td><span class="nw">17:00–19:00</span></td></tr><tr><th scope="row">고등</th><td><span class="no">—</span></td><td><span class="nw">19:00–22:00</span></td></tr></tbody>
         </table>
-        <p class="tbl-note">교습과정 보습 · 정원 반당 14명 · 교습기간 1개월 · 교습비등 게시표 2025년 3월 25일 현재. 게시표의 총교습비(교습비+기타경비)도 같은 금액입니다. 형제 할인과 다과목 할인은 각각 과목당 10,000원입니다.</p>
       </div>
     </div>
+    <p class="tbl-note">금요일은 전 학년이 15:00–19:00 중 2시간 등원합니다.</p>
+    <h3 class="tbl-h">월 교습비 <span>한 과목 기준 · 영어와 수학 금액이 같습니다</span></h3>
+    <div class="fees">
+      <div class="fee"><h4>초등</h4><ul><li><span>주 3회 · 1시간</span><b>150,000원</b></li><li><span>주 2회 · 2시간</span><b>200,000원</b></li><li><span>주 3회 · 2시간</span><b>290,000원</b></li></ul></div>
+      <div class="fee"><h4>중등</h4><ul><li><span>주 2회 · 1시간</span><b>70,000원</b></li><li><span>주 2회 · 2시간</span><b>200,000원</b></li><li><span>주 3회 · 2시간</span><b>320,000원</b></li></ul></div>
+      <div class="fee"><h4>고등</h4><ul><li><span>주 1회 · 2시간</span><b>100,000원</b></li><li><span>주 2회 · 3시간</span><b>340,000원</b></li></ul></div>
+    </div>
     <ul class="fee-note">
+      <li>교습과정 보습 · 정원 반당 14명 · 교습기간 1개월 · 기타경비 없음</li>
+      <li>형제 할인과 다과목 할인은 각각 과목당 10,000원입니다.</li>
+      <li>교습비등 게시표(2025년 3월 25일 현재) 기준입니다.</li>
       <li>교습비 반환은 「학원의 설립·운영 및 과외교습에 관한 법률」의 반환 기준을 따릅니다.</li>
       <li>지역화폐(카드형·모바일형), 제로페이, 네이버페이로도 결제할 수 있습니다.</li>
     </ul>

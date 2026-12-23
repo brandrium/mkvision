@@ -148,11 +148,28 @@ table{border-collapse:collapse;width:100%}
 .slot p{color:var(--ink2);font-size:15px}
 .slot ul{margin:14px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
 .fee-note{margin:24px 0 0;padding-left:18px;color:var(--ink2);font-size:15px}
-.tables{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+.tbl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:21px;font-weight:800;margin:0 0 20px}
+.tbl-h span{font-size:15px;font-weight:500;color:var(--ink2)}
+.tbl-h ~ .tbl-h{margin-top:56px}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px 6px}
+.tbl .subj-h h4{margin:0;font-size:20px;font-weight:800;color:var(--c)}
+.tbl .flow thead th{border-bottom:1px solid var(--line)}
 .tbl .flow{width:100%;border-collapse:collapse}
-.tbl .flow .num{text-align:right;white-space:nowrap}
-.tbl .flow tbody th{width:auto;white-space:normal}
-.tbl-note{margin-top:14px;font-size:14px;color:var(--ink2)}
+.tbl .flow th,.tbl .flow td{padding:13px 8px}
+.tbl .flow tr>:first-child{padding-left:0}
+.tbl .flow tbody tr:last-child>*{border-bottom:0}
+.tbl .flow tbody th{width:auto;white-space:nowrap}
+.tbl .flow td{color:var(--ink);font-variant-numeric:tabular-nums}
+.tbl .flow .no{color:#a3aab6}
+.tbl-note{margin-top:14px;font-size:15px;color:var(--ink2)}
+.fees{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fee{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px 8px}
+.fee h4{margin:0;font-size:20px;font-weight:800;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.fee ul{list-style:none;margin:0;padding:0}
+.fee li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink2)}
+.fee li:last-child{border-bottom:0}
+.fee b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* 상담 */
 .book{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
@@ -240,7 +257,8 @@ table{border-collapse:collapse;width:100%}
   .news{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec{padding:64px 0}
   .head{grid-template-columns:1fr;margin-bottom:32px}
-  .cls,.method,.book,.loc,.slots,.tables{grid-template-columns:1fr;gap:40px}
+  .cls,.method,.book,.loc,.slots,.tables,.fees{grid-template-columns:1fr;gap:40px}
+  .tables,.fees{gap:16px}
   .ways{grid-template-columns:1fr;gap:16px}
   .slots{gap:16px}
   .method img{aspect-ratio:16/9}
@@ -252,6 +270,10 @@ table{border-collapse:collapse;width:100%}
   .news strong{font-size:16px;margin-top:2px;-webkit-line-clamp:2}
   .news .t{display:none}
   .news time{padding-top:6px;font-size:13px}
+  .tbl,.fee{padding-left:16px;padding-right:16px}
+  .tbl .flow{font-size:15px}
+  .tbl .flow th,.tbl .flow td{padding:11px 5px}
+  .tbl .flow tbody th{white-space:normal;word-break:keep-all}
 }
 @media (max-width:767px){
   .wrap{padding:0 20px}
