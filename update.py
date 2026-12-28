@@ -17,6 +17,9 @@ ID = re.compile(r'[a-z0-9][a-z0-9-]{0,59}')          # 글 주소(서버가 정�
 PHOTO = re.compile(r'[A-Za-z0-9_-]{10,100}')          # 드라이브 파일 번호
 DAY = re.compile(r'\d{4}-\d{2}-\d{2}')
 HOME_N, NAVER_N = 6, 12
+# site.json "tabs": 첫 화면 소식을 이 블로그 분류들로 나눠 보인다(엠케이비젼 12-24). 분류마다 글이 하나라도 있어야 켜지고, 없으면 지금처럼 한 줄로 나온다
+squash = lambda t: ''.join(t.split())  # '영어 공부'와 '영어공부'를 같은 분류로
+TABS = [squash(t) for t in C.get('tabs', [])]
 
 
 def get(url, limit=4_000_000):
@@ -45,6 +48,9 @@ def naver():
         # site.json "cats": 이 분류의 글만 싣는다(블로그 하나를 두 사이트가 나눠 쓸 때, 수현원 음악·미술 12-22). 없으면 모두
         if C.get('cats') and (it.findtext('category') or '').strip() not in C['cats']:
             continue
+        cat = squash(it.findtext('category') or '')
+        if len(out) >= NAVER_N and (cat not in TABS or sum(squash(x['cat']) == cat for x in out) >= HOME_N):
+            continue
         day = datetime.strptime((it.findtext('pubDate') or '').strip(), '%a, %d %b %Y %H:%M:%S %z').astimezone(KST).strftime('%Y-%m-%d')
         desc = html.unescape(it.findtext('description') or '')
         text = re.sub(r'<[^>]+>', ' ', desc)
@@ -55,7 +61,7 @@ def naver():
         m = re.search(r'<img[^>]+src=["\'](https://blogthumb\.pstatic\.net/[\w./=%-]{10,300}(?:\?type=\w{1,8})?)["\']', desc)
         out.append({'title': cut(it.findtext('title') or '', 120), 'link': link, 'date': day,
                     'cat': cut(it.findtext('category') or '', 20), 'text': cut(text, 120), 'thumb': m[1] if m else ''})
-        if len(out) == NAVER_N:
+        if len(out) == NAVER_N and not TABS:
             break
     if not out:
         raise ValueError('글 없음')
@@ -262,6 +268,12 @@ home = items(NAVER_N)[:HOME_N]
 if all(x['out'] for x in home):  # 첫 화면 카드가 모두 블로그 글이면 앞머리 '네이버 블로그'는 빼고 분류만
     home = items(NAVER_N, False)[:HOME_N]
 news = (cards(home, '') if home else '') + f'<p class="more-links"><a href="blog/">소식 전체 보기 ›</a><a href="{esc(C["blog"])}" target="_blank" rel="noopener">네이버 블로그 ›</a></p>'
+# 어드민에서 쓴 글은 마지막 분류(학원 소식)에 넣는다
+groups = [[x for x in items(len(D['naver']), False) if squash(x['k']) == t or (not x['out'] and t == TABS[-1])][:HOME_N] for t in TABS]
+if TABS and all(groups):
+    tabs = ''.join(f'<input type="radio" name="nt" id="nt{i}"{" checked" * (i == 0)}><label for="nt{i}">{esc(C["tabs"][i])}</label>' for i in range(len(TABS)))
+    lists = ''.join(cards(g, '').replace('class="news"', f'class="news n{i}"', 1) for i, g in enumerate(groups))
+    news = f'<div class="ntabs">{tabs}{lists}</div>' + news[news.index('<p class="more-links">'):]
 a, b = idx.index('<!--news-->') + len('<!--news-->'), idx.index('<!--/news-->')
 open('index.html', 'w', encoding='utf-8').write(idx[:a] + '\n' + news + '\n' + idx[b:])
 
