@@ -23,9 +23,10 @@
 </script>
 <style>
 :root{
+  --red:#be121c;
   --ink:#17213a;--ink2:#4a5468;--line:#dde2ea;--bg2:#f3f5f8;
-  --acc:#3a3391;--acc-d:#2a2470;
-  --en:#0b6b55;--en-bg:#e3f1eb;--ma:#22478a;--ma-bg:#e6ecf7;
+  --acc:#1a3580;--acc-d:#122659;
+  --en:#be121c;--en-bg:#fbeaeb;--ma:#1a3580;--ma-bg:#e6ecf8;
   --head:'Gothic A1',Pretendard,sans-serif;
 }
 *{box-sizing:border-box}
@@ -126,7 +127,7 @@ section[id]{scroll-margin-top:72px}
 
 /* 첫 화면 */
 .hero{position:relative;overflow:hidden;background:#fbfbfe;border-bottom:1px solid var(--line);text-align:center}
-.geo{position:absolute;inset:0;width:100%;height:100%}
+.wm{position:absolute;left:50%;top:50%;width:min(940px,150vw);max-width:none;transform:translate(-50%,-50%);opacity:.055}
 .hero .wrap{position:relative;padding-top:60px;padding-bottom:64px}
 .hero h1{font-weight:800;line-height:1.1}
 .hero h1 span{display:block}
@@ -134,11 +135,11 @@ section[id]{scroll-margin-top:72px}
 .hero .en{margin-top:10px;font-size:clamp(50px,15.2vw,116px);letter-spacing:-.035em;line-height:1.04}
 .hero .ko{margin-top:4px;font-size:clamp(27px,7.4vw,48px);color:var(--acc)}
 .path{margin-top:34px;font-size:clamp(21px,5.7vw,30px);font-weight:700;line-height:1.5;color:var(--ink2)}
-.path b{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(58,51,145,.22) 62% 92%,transparent 92%)}
+.path b{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(26,53,128,.22) 62% 92%,transparent 92%)}
 .lead{margin-top:22px;font-size:18px;line-height:1.65;color:var(--ink2);font-weight:500;text-wrap:balance}
 .keys{display:flex;justify-content:center;margin:30px 0 0}
 .keys div{padding:2px 26px}
-.keys div+div{border-left:1px solid #b9b6da}
+.keys div+div{border-left:1px solid #b4bfdb}
 .keys dt{font-size:14px;color:var(--ink2);line-height:1.4}
 .keys dd{margin:0;font-size:17px;font-weight:700;color:var(--acc);white-space:nowrap}
 .sns{list-style:none;display:flex;justify-content:center;gap:8px;margin:26px 0 0;padding:0}
@@ -168,7 +169,7 @@ h3{font-size:19px;font-weight:700}
 
 /* MK 커리큘럼: 원 3개(휴대폰은 옆으로 넘김) */
 .ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.orb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:248px;height:248px;margin:0 auto;border-radius:50%;background:#eceaf7;text-align:center;box-shadow:inset 0 0 0 8px #fff,0 0 0 2px var(--acc)}
+.orb{display:flex;flex-direction:column;align-items:center;justify-content:center;width:248px;height:248px;margin:0 auto;border-radius:50%;background:#e8edf8;text-align:center;box-shadow:inset 0 0 0 8px #fff,0 0 0 2px var(--acc)}
 .orb svg{display:block;color:var(--acc);margin-bottom:12px}
 .orb b{font-family:var(--head);font-size:20px;line-height:1.4}
 .ways p{margin-top:24px;color:var(--ink2);font-size:16px}
@@ -199,13 +200,13 @@ h3{font-size:19px;font-weight:700}
 .acc>details{border-bottom:1px solid var(--line);scroll-margin-top:72px}
 .acc>details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font-family:var(--head);font-weight:800;font-size:clamp(19px,2.2vw,23px)}
 .acc>details>summary::-webkit-details-marker{display:none}
-.acc>details>summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#eceaf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a3391' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/22px no-repeat;transition:transform .2s}
+.acc>details>summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:#e8edf8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a3580' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") center/22px no-repeat;transition:transform .2s}
 .acc>details[open]>summary::after{transform:rotate(180deg)}
 .acc>details>div{padding:16px 0 56px}
 .acc-p{margin-bottom:32px;color:var(--ink2)}
 
 /* 1년 내신 로드맵 */
-.year{background:linear-gradient(#fff,#d9d6ef 45%,#d9d6ef 65%,#fff)}
+.year{background:linear-gradient(#fff,#d5def1 45%,#d5def1 65%,#fff)}
 .subj{display:inline-flex;padding:4px;border-radius:10px;background:#e2e5ec}
 .subj button{min-width:92px;min-height:44px;border:0;border-radius:8px;background:none;font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
 .subj [aria-pressed=true]{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(23,33,58,.2)}
@@ -312,13 +313,6 @@ table{border-collapse:collapse;width:100%}
 .fee b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* 상담 */
-.book{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:52px 1fr;gap:18px;padding-bottom:30px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);background:#fff;font-family:var(--head);font-weight:800;font-size:19px;position:relative;z-index:1}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:22px;top:46px;bottom:2px;width:2px;background:var(--line)}
-.steps h3{padding-top:8px}
-.steps p{color:var(--ink2);font-size:15px;margin-top:4px}
 .contact{background:var(--ink);color:#fff;border-radius:12px;padding:32px}
 .contact p{color:#c9d0dc;font-size:15px}
 .contact .big{display:block;font-family:var(--head);font-weight:800;font-size:clamp(28px,7.4vw,34px);text-decoration:none;color:#fff;margin:6px 0 18px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -414,7 +408,7 @@ table{border-collapse:collapse;width:100%}
   .news{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sec{padding:64px 0}
   .head{grid-template-columns:1fr;margin-bottom:32px}
-  .book,.loc,.slots,.tables,.fees{grid-template-columns:1fr;gap:40px}
+  .loc,.slots,.tables,.fees{grid-template-columns:1fr;gap:40px}
   .cls{gap:48px}
   .cls ul{grid-template-columns:1fr}
   .cls li{padding:22px 0}
@@ -496,19 +490,21 @@ table{border-collapse:collapse;width:100%}
 :root{--ease:cubic-bezier(.05,.7,.1,1)}
 .head p,.ways p,.plan dd,.sol p,.lead{text-wrap:pretty}
 /* 첫 화면: 습관 → 실력 → 경쟁력으로 밑줄이 진해진다 */
-.path b{background:linear-gradient(rgba(58,51,145,var(--k,.2)),rgba(58,51,145,var(--k,.2))) left 86%/100% 32% no-repeat}
-.path b:nth-of-type(2){--k:.3}
-.path b:nth-of-type(3){--k:.42}
+.path b{background:linear-gradient(rgba(190,18,28,var(--k,.16)),rgba(190,18,28,var(--k,.16))) left 86%/100% 32% no-repeat}
+.path b:nth-of-type(2){--k:.24}
+.path b:nth-of-type(3){--k:.34}
 /* 특강 카드가 첫 화면에 살짝 걸친다 */
 .hero:has(+.sp .special) .wrap{padding-bottom:112px}
 .sp:has(.special){position:relative;padding-top:0;margin-top:-48px}
 .special{border:0;border-top:3px solid var(--acc);border-radius:4px 4px 14px 14px;padding:26px 30px 20px;box-shadow:0 0 0 1px rgba(23,33,58,.06),0 28px 56px -30px rgba(23,33,58,.4)}
 .special h2{font-size:20px}
+.special ul{grid-template-columns:1fr}
+.special li span{display:inline-block;margin-right:26px}
 /* 구역 제목 윗줄 */
 .head{position:relative;border-top-color:transparent}
-.head::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,var(--acc) 72px,rgba(23,33,58,.16) 72px);transform-origin:left}
+.head::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,var(--red) 72px,rgba(23,33,58,.16) 72px);transform-origin:left}
 /* 커리큘럼 원 */
-.orb{position:relative;background:radial-gradient(circle at 34% 26%,#faf9ff,#e4e1f6 74%);box-shadow:inset 0 0 0 8px #fff,0 26px 44px -28px rgba(58,51,145,.55)}
+.orb{position:relative;background:radial-gradient(circle at 34% 26%,#f8faff,#dde6f7 74%);box-shadow:inset 0 0 0 8px #fff,0 26px 44px -28px rgba(26,53,128,.55)}
 .orb::before{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(var(--acc) var(--a),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(closest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px))}
 /* 과목 단추: 고른 쪽으로 미끄러진다 */
 @supports selector(:has(a)){
@@ -522,13 +518,13 @@ table{border-collapse:collapse;width:100%}
 /* 로드맵: 세 단계가 한 줄로 이어진다 */
 .year .head p{max-width:none}
 .y3-cta{margin-top:34px}
-.y3 h3{border-width:1.5px;box-shadow:0 10px 22px -16px rgba(58,51,145,.7)}
-.y3 div p{border-width:1.5px;background:var(--disc);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+.y3 h3{border-width:1.5px;box-shadow:0 10px 22px -16px rgba(26,53,128,.7)}
+.y3 div p{border-width:1.5px;background:var(--disc);box-shadow:0 20px 34px -26px rgba(26,53,128,.8)}
 /* Step 1 원 세 개는 서로 하나씩 위에 올라가 맞물린다(12-29 학원 예시): 개념 > 고난도 > 유형 > 개념. 맨 위 개념 원에서 유형 원 자리만 옅게 파낸다 */
-.y3{--disc:radial-gradient(circle at 34% 24%,rgba(255,255,255,.92),rgba(246,245,252,.92) 78%)}
+.y3{--disc:radial-gradient(circle at 34% 24%,rgba(255,255,255,.92),rgba(244,247,253,.92) 78%)}
 .o3 p:first-child{z-index:1;border:0;background:none}
 .o3 p:first-child::before{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--acc);border-radius:50%;background:var(--disc);-webkit-mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px);mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px)}
-.y3 .o1 p{background:radial-gradient(circle at 32% 22%,#5b52b8,var(--acc) 56%,var(--acc-d));box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--acc),0 34px 50px -24px rgba(42,36,112,.75)}
+.y3 .o1 p{background:radial-gradient(circle at 32% 22%,#3a62bd,var(--acc) 56%,var(--acc-d));box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--acc),0 34px 50px -24px rgba(18,38,89,.75)}
 @media (min-width:1081px){
   .y3{position:relative}
   .y3::before{content:"";position:absolute;top:23px;left:16.6%;right:16.6%;height:2px;background:var(--acc);opacity:.45;transform-origin:left}
@@ -538,18 +534,22 @@ table{border-collapse:collapse;width:100%}
 }
 /* 학교 고르기 */
 .schs button{transition:background .2s,color .2s,box-shadow .2s,translate .2s}
-.schs [aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 14px 24px -16px rgba(42,36,112,.9)!important}
-.schs [aria-pressed=true] small,.schs .has[aria-pressed=true] small{color:#dcd9f5}
+.schs [aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 14px 24px -16px rgba(18,38,89,.9)!important}
+.schs [aria-pressed=true] small,.schs .has[aria-pressed=true] small{color:#d6e0f6}
 .sheet .go{transition:translate .25s var(--ease)}
-/* 상담 카드: 첫 화면의 꺾쇠 무늬 */
-.contact{border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='xMidYMax slice' fill='%23fff'%3E%3Cpath fill-opacity='.05' d='M200 120v70L-60 410v-70zM200 120v70l260 220v-70z'/%3E%3Cpath fill-opacity='.035' d='M200 250v60L-60 530v-60zM200 250v60l260 220v-60z'/%3E%3C/svg%3E") center/cover,linear-gradient(150deg,#262d5c,var(--ink) 62%);box-shadow:0 30px 50px -34px rgba(23,33,58,.8)}
+/* 상담 칸: 남색 칸 하나(12-29 학원 요청) */
+.contact{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr minmax(0,340px);gap:32px 56px;align-items:center;padding:48px 56px;border-radius:14px;background:linear-gradient(120deg,#1a2f6e,var(--ink) 70%);box-shadow:0 30px 50px -34px rgba(23,33,58,.8)}
+.contact>div{position:relative}
+.contact .big{font-size:clamp(30px,8vw,48px);margin:4px 0 10px}
+.contact .btns{margin-top:0}
+.contact .wm{left:54%;width:440px;opacity:.08;filter:brightness(0) invert(1)}
 .contact .btn{transition:background .2s,border-color .2s}
 .news a,.btn{transition:transform .2s,translate .25s var(--ease),box-shadow .25s,border-color .2s,background .2s}
 @media (hover:hover){
   .schs button:hover{translate:0 -2px}
   .sheet:hover .go{translate:4px 0;text-decoration:none}
   .news a:hover{translate:0 -4px;border-color:transparent;box-shadow:0 0 0 1px rgba(23,33,58,.08),0 26px 40px -28px rgba(23,33,58,.5)}
-  .btn.pri:hover{translate:0 -1px;box-shadow:0 14px 22px -14px rgba(42,36,112,.9)}
+  .btn.pri:hover{translate:0 -1px;box-shadow:0 14px 22px -14px rgba(18,38,89,.9)}
   .contact .btn:hover{background:rgba(255,255,255,.12);border-color:#fff}
   .nav a{padding:6px 0;background:linear-gradient(var(--acc),var(--acc)) left bottom/0 2px no-repeat;transition:background-size .3s var(--ease),color .2s}
   .nav a:hover{background-size:100% 2px}
@@ -558,14 +558,28 @@ table{border-collapse:collapse;width:100%}
   .hero:has(+.sp .special) .wrap{padding-bottom:64px}
   .sp:has(.special){margin-top:-28px}
   .special{padding:20px 20px 14px}
+  .special li span{display:block}
+  .contact{grid-template-columns:1fr;padding:32px 24px}
+  .contact .wm{left:50%;width:420px}
 }
+/* ── 간판 색(12-29 학원 요청): MK는 진한 빨강, 비젼학원은 남색에 가까운 파랑. 빨강은 짧은 줄·밑줄·배지와 원 하나씩에만 ── */
+.logo i,.hero h1 i{font-style:normal;color:var(--red)}
+.top .logo{color:var(--acc)}
+.foot .logo i{color:inherit}
+.hero .en{color:var(--acc)}
+.head h2 .lab{color:var(--red)}
+.strip b{border-color:var(--red);background:var(--red)}
+.ways li:nth-child(2) .orb::before{background:conic-gradient(var(--red) var(--a),transparent 0)}
+.ways li:nth-child(2) .orb svg{color:var(--red)}
+.o3 p:nth-child(3),.o2 p:nth-child(2){border-color:var(--red)}
+.y3 .o3 p:nth-child(3) b,.y3 .o2 p:nth-child(2) b{color:var(--red)}
 @media (prefers-reduced-motion:reduce){.schs button,.contact .btn,.nav a,.sheet .go{transition:none}}
 @media (prefers-reduced-motion:no-preference){
   .hero-text>*{animation:up .9s var(--ease) both}
   .hero-text>*:nth-child(2){animation-delay:.12s}
   .hero-text>*:nth-child(3){animation-delay:.22s}
   .hero-text>*:nth-child(n+4){animation-delay:.3s}
-  .geo{animation:geo 1.3s var(--ease) both}
+  .hero .wm{animation:wm 1.6s ease-out both}
   .path b{animation:mark .7s var(--ease) .7s backwards}
   .path b:nth-of-type(2){animation-delay:1s}
   .path b:nth-of-type(3){animation-delay:1.3s}
@@ -596,7 +610,7 @@ table{border-collapse:collapse;width:100%}
   .acc>details::details-content,.faq details::details-content{height:0;overflow:clip;overflow-clip-margin:6px;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
   .acc>details[open]::details-content,.faq details[open]::details-content{height:auto}
 }
-@keyframes geo{from{opacity:0;transform:translateY(36px)}}
+@keyframes wm{from{opacity:0}}
 @keyframes mark{from{background-size:0 32%}}
 @keyframes fade{from{opacity:0}}
 </style>
@@ -605,7 +619,7 @@ table{border-collapse:collapse;width:100%}
 <a class="skip" href="#main">본문 바로가기</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="../#"><img src="../img/logo-2.png" width="162" height="134" alt="">엠케이비젼학원</a>
+    <a class="logo" href="../#"><img src="../img/logo-2.png" width="162" height="134" alt=""><span><i>엠케이</i>비젼학원</span></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="../#grades">학년별 수업</a><a href="../#exam">내신 대비</a><a href="../#archive">내신 분석지</a><a href="../#fee">시간표·교습비</a><a href="../#booking">상담 안내</a><a href="../#news">학원 소식</a><a href="../#location">오시는 길</a>
     </nav>
@@ -640,14 +654,14 @@ table{border-collapse:collapse;width:100%}
   </script>
 </header>
 <main id="main">
-<section class="sec"><div class="wrap"><h1 class="h-page">소식</h1><p class="sub">엠케이비젼학원의 학원 소식과 네이버 블로그 글을 최신순으로 모았습니다. 수원 정자동 엠케이비젼학원은 초중고 영어·수학 학원입니다. 원장과 강사진의 종합 관리, 학교별·단계별 소수정예 반, 중고등은 지필고사 4주 전부터 시험 대비 수업을 합니다.</p><h2 class="h-sub">네이버 블로그 최근 글</h2><ul class="news"><li><a href="https://blog.naver.com/cjdtkvh55/224525286627" target="_blank" rel="noopener"><img src="../blog/n/3ae6fab7bc60.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>고등 1학년 1학기 공통수학1 범위, 개념부터 실전까지!</strong><span class="t">안녕하세요! 오늘은 예비 고1 친구들을 위해 공통수학1 파트의 핵심 개념을 소개해 볼게요. 공통수학1은 고등학교 수학의 첫 관문이에요. 중학교에서 배운 식의 계산을 바탕으로 복소수, 경우의 수, 행렬 같은 새로운 개…</span><time datetime="2026-12-21">2026년 12월 21일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224522055915" target="_blank" rel="noopener"><img src="../blog/n/c5db67b852d8.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>송원중 2학년 임O리, 3연속 전교 1등 달성!</strong><span class="t">[수원 정자동 MK비젼학원] 송원중 2학년 임O리, 3연속 전교 1등 달성! 안녕하세요. MK비젼학원입니다. 오늘은 또 한 번의 기쁜 성적 소식을 전해 드립니다. MK비젼학원 영어·수학 동시 수강생인 송원중학교 2학…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224522055292" target="_blank" rel="noopener"><img src="../blog/n/e9af631b9a7e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>고등 2027 실전 모의고사 집중 특강, 수능 고득점을 향한 9번의 실전 훈련!</strong><span class="t">[수원 정자동 MK비젼학원] 2027 실전 모의고사 집중 특강 수능 고득점을 향한 9번의 실전 훈련! 안녕하세요. 학생들의 실력 향상과 성공적인 입시를 위해 함께하는 MK비젼학원입니다. 수능에서 좋은 성적을 얻기 위…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224518069945" target="_blank" rel="noopener"><img src="../blog/n/d88efd3c3a26.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳</strong><span class="t">[수원 정자동 MK비젼학원] 2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳ 안녕하세요. 학생들의 실력 향상과 성장을 위해 늘 최선을 다하는 수원 정자동 MK비젼학원입니다. 어느덧…</span><time datetime="2026-12-16">2026년 12월 16일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224496246481" target="_blank" rel="noopener"><img src="../blog/n/b668da086a0e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>대평중1, 명인중1 시험 범위- to부정사와 동명사를 모두 목적어로 취하는 동사</strong><span class="t">대평중1, 명인중1 시험 범위 to부정사와 동명사를 모두 목적어로 취하는 동사 안녕하세요~ 엠케이비젼학원입니다. 영어 문법을 공부하다 보면 to부정사와 동명사(-ing)를 자주 만나게 되죠. 이번에 첫 시험을 보는…</span><time datetime="2026-11-28">2026년 11월 28일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224495019114" target="_blank" rel="noopener"><img src="../blog/n/a2d0f3bdf905.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>중학교 1학년 1학기 수학 핵심 정리: 교육과정부터 오개념, 실전개념까지</strong><span class="t">중학교 1학년 1학기 수학은 초등학교 수학에서 중학교 수학으로 넘어가는 첫 단계입니다. 음수, 문자와 식, 방정식, 좌표평면 등 새로운 개념이 등장하며, 이후 중학교 수학의 기초가 되는 중요한 내용을 학습합니다. 이…</span><time datetime="2026-11-27">2026년 11월 27일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224491235031" target="_blank" rel="noopener"><img src="../blog/n/31b0709f553e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 고등부 성적 우수자- 정자동 영수학원</strong><span class="t">2026년 2학기 고등부 성적 우수자 꾸준한 학습의 결실, 실력으로 증명하는 엠케이비젼학원 안녕하세요, 엠케이비젼학원입니다. 어느덧 한 해를 마무리해 가는 시기가 다가왔습니다. 바쁜 일상 속에서도 각자의 목표를 향해…</span><time datetime="2026-11-25">2026년 11월 25일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224491173049" target="_blank" rel="noopener"><img src="../blog/n/3860c7075a84.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 2학기 중간고사 성적 우수자</strong><span class="t">2026년 2학기 중간고사 성적 우수자 노력으로 만들어 낸 값진 결과! 안녕하세요. 엠케이비젼학원입니다. 열심히 노력한 시간이 좋은 결과로 이어지는 순간만큼 기쁜 일도 없겠죠? 우리 엠케이비젼학원의 학생들이 2026…</span><time datetime="2026-11-25">2026년 11월 25일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224487464950" target="_blank" rel="noopener"><img src="../blog/n/c35b12dc5251.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 중3 2학기 기말고사 성적 우수자</strong><span class="t">2026년 중3 2학기 기말고사 성적 우수자 발표! 중학교 3년의 마지막 시험, 빛나는 결실을 맺다 안녕하세요! MK비젼학원입니다. 어느덧 중3 친구들의 중학교 마지막 시험이 끝이 났네요! 특히 이번 2학기 기말고사…</span><time datetime="2026-11-22">2026년 11월 22일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224480543215" target="_blank" rel="noopener"><img src="../blog/n/f46b7f79850f.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2027학년도 수능 준비물 총정리- 필수 준비물부터 반입 금지 물품까지!</strong><span class="t">2027학년도 수능 준비물 총정리- 필수 준비물부터 반입 금지 물품까지! 안녕하세요. 엠케이비젼학원입니다. 드디어 2027학년도 대학수학능력시험이 코앞으로 다가왔습니다. 오랜 시간 수능을 준비해 온 수험생 여러분,…</span><time datetime="2026-11-17">2026년 11월 17일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224462451895" target="_blank" rel="noopener"><img src="../blog/n/e59e1b824dcf.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 2학기 고등학교 기말고사 일정 총정리- 내신 성적을 결정짓는 시험 대비 전략</strong><span class="t">2026년 2학기 고등학교 기말고사 일정 총정리｜내신 성적을 결정짓는 시험 대비 전략 안녕하세요. 엠케이비젼학원입니다. ☺️ 2026년 2학기 기말고사가 다가오고 있습니다. 고등학교 내신 시험은 단순히 교과서 내용을…</span><time datetime="2026-11-02">2026년 11월 2일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224459138667" target="_blank" rel="noopener"><img src="../blog/n/7692efbd58d2.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026-2학기 중학교 기말고사 일정</strong><span class="t">2026년 2학기 중학교 기말고사 일정 총정리｜수원 중학생 시험 대비 안녕하세요. 엠케이비젼학원입니다. 어느덧 2026년 2학기 기말고사가 다가오고 있습니다. 중학교 기말고사는 한 학기 동안 배운 내용을 정리하고,…</span><time datetime="2026-10-30">2026년 10월 30일</time></a></li></ul><p class="more-links"><a href="https://blog.naver.com/cjdtkvh55" target="_blank" rel="noopener">네이버 블로그 전체 보기 ›</a></p></div></section>
+<section class="sec"><div class="wrap"><h1 class="h-page">소식</h1><p class="sub">엠케이비젼학원의 학원 소식과 네이버 블로그 글을 최신순으로 모았습니다. 수원 정자동 엠케이비젼학원은 초중고 영어·수학 학원입니다. 원장과 강사진의 종합 관리, 학교별·단계별 소수정예 반, 중고등은 지필고사 4주 전부터 시험 대비 수업을 합니다.</p><h2 class="h-sub">네이버 블로그 최근 글</h2><ul class="news"><li><a href="https://blog.naver.com/cjdtkvh55/224525286627" target="_blank" rel="noopener"><img src="../blog/n/3ae6fab7bc60.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>고등 1학년 1학기 공통수학1 범위, 개념부터 실전까지!</strong><span class="t">안녕하세요! 오늘은 예비 고1 친구들을 위해 공통수학1 파트의 핵심 개념을 소개해 볼게요. 공통수학1은 고등학교 수학의 첫 관문이에요. 중학교에서 배운 식의 계산을 바탕으로 복소수, 경우의 수, 행렬 같은 새로운 개…</span><time datetime="2026-12-21">2026년 12월 21일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224522055915" target="_blank" rel="noopener"><img src="../blog/n/c5db67b852d8.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>송원중 2학년 임O리, 3연속 전교 1등 달성!</strong><span class="t">[수원 정자동 MK비젼학원] 송원중 2학년 임O리, 3연속 전교 1등 달성! 안녕하세요. MK비젼학원입니다. 오늘은 또 한 번의 기쁜 성적 소식을 전해 드립니다. MK비젼학원 영어·수학 동시 수강생인 송원중학교 2학…</span><time datetime="2026-12-18">2026년 12월 18일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224518069945" target="_blank" rel="noopener"><img src="../blog/n/d88efd3c3a26.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳</strong><span class="t">[수원 정자동 MK비젼학원] 2027 중·고등부 윈터 특강 대개강! 겨울방학, 새 학년을 준비하는 골든타임 ⏳ 안녕하세요. 학생들의 실력 향상과 성장을 위해 늘 최선을 다하는 수원 정자동 MK비젼학원입니다. 어느덧…</span><time datetime="2026-12-16">2026년 12월 16일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224496246481" target="_blank" rel="noopener"><img src="../blog/n/b668da086a0e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>대평중1, 명인중1 시험 범위- to부정사와 동명사를 모두 목적어로 취하는 동사</strong><span class="t">대평중1, 명인중1 시험 범위 to부정사와 동명사를 모두 목적어로 취하는 동사 안녕하세요~ 엠케이비젼학원입니다. 영어 문법을 공부하다 보면 to부정사와 동명사(-ing)를 자주 만나게 되죠. 이번에 첫 시험을 보는…</span><time datetime="2026-11-28">2026년 11월 28일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224495019114" target="_blank" rel="noopener"><img src="../blog/n/a2d0f3bdf905.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK 수학</span><strong>중학교 1학년 1학기 수학 핵심 정리: 교육과정부터 오개념, 실전개념까지</strong><span class="t">중학교 1학년 1학기 수학은 초등학교 수학에서 중학교 수학으로 넘어가는 첫 단계입니다. 음수, 문자와 식, 방정식, 좌표평면 등 새로운 개념이 등장하며, 이후 중학교 수학의 기초가 되는 중요한 내용을 학습합니다. 이…</span><time datetime="2026-11-27">2026년 11월 27일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224491235031" target="_blank" rel="noopener"><img src="../blog/n/31b0709f553e.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 고등부 성적 우수자- 정자동 영수학원</strong><span class="t">2026년 2학기 고등부 성적 우수자 꾸준한 학습의 결실, 실력으로 증명하는 엠케이비젼학원 안녕하세요, 엠케이비젼학원입니다. 어느덧 한 해를 마무리해 가는 시기가 다가왔습니다. 바쁜 일상 속에서도 각자의 목표를 향해…</span><time datetime="2026-11-25">2026년 11월 25일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224491173049" target="_blank" rel="noopener"><img src="../blog/n/3860c7075a84.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 2학기 중간고사 성적 우수자</strong><span class="t">2026년 2학기 중간고사 성적 우수자 노력으로 만들어 낸 값진 결과! 안녕하세요. 엠케이비젼학원입니다. 열심히 노력한 시간이 좋은 결과로 이어지는 순간만큼 기쁜 일도 없겠죠? 우리 엠케이비젼학원의 학생들이 2026…</span><time datetime="2026-11-25">2026년 11월 25일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224487464950" target="_blank" rel="noopener"><img src="../blog/n/c35b12dc5251.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 중3 2학기 기말고사 성적 우수자</strong><span class="t">2026년 중3 2학기 기말고사 성적 우수자 발표! 중학교 3년의 마지막 시험, 빛나는 결실을 맺다 안녕하세요! MK비젼학원입니다. 어느덧 중3 친구들의 중학교 마지막 시험이 끝이 났네요! 특히 이번 2학기 기말고사…</span><time datetime="2026-11-22">2026년 11월 22일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224480543215" target="_blank" rel="noopener"><img src="../blog/n/f46b7f79850f.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2027학년도 수능 준비물 총정리- 필수 준비물부터 반입 금지 물품까지!</strong><span class="t">2027학년도 수능 준비물 총정리- 필수 준비물부터 반입 금지 물품까지! 안녕하세요. 엠케이비젼학원입니다. 드디어 2027학년도 대학수학능력시험이 코앞으로 다가왔습니다. 오랜 시간 수능을 준비해 온 수험생 여러분,…</span><time datetime="2026-11-17">2026년 11월 17일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224462451895" target="_blank" rel="noopener"><img src="../blog/n/e59e1b824dcf.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026년 2학기 고등학교 기말고사 일정 총정리- 내신 성적을 결정짓는 시험 대비 전략</strong><span class="t">2026년 2학기 고등학교 기말고사 일정 총정리｜내신 성적을 결정짓는 시험 대비 전략 안녕하세요. 엠케이비젼학원입니다. ☺️ 2026년 2학기 기말고사가 다가오고 있습니다. 고등학교 내신 시험은 단순히 교과서 내용을…</span><time datetime="2026-11-02">2026년 11월 2일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224459138667" target="_blank" rel="noopener"><img src="../blog/n/7692efbd58d2.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>2026-2학기 중학교 기말고사 일정</strong><span class="t">2026년 2학기 중학교 기말고사 일정 총정리｜수원 중학생 시험 대비 안녕하세요. 엠케이비젼학원입니다. 어느덧 2026년 2학기 기말고사가 다가오고 있습니다. 중학교 기말고사는 한 학기 동안 배운 내용을 정리하고,…</span><time datetime="2026-10-30">2026년 10월 30일</time></a></li><li><a href="https://blog.naver.com/cjdtkvh55/224457692469" target="_blank" rel="noopener"><img src="../blog/n/bba950fe17c6.jpg" alt="" loading="lazy" decoding="async"><span class="k">MK비젼</span><strong>영어 문장의 5형식 완벽 정리</strong><span class="t">영어 문장의 5형식 완벽 정리 주어·동사·목적어·보어로 문장 구조 이해하기 영어 문법을 공부하다 보면 꼭 만나게 되는 기본 개념이 있습니다. 바로 문장의 5형식입니다! 영어 문장을 해석할 때 단어의 뜻만 알아서는 이…</span><time datetime="2026-10-29">2026년 10월 29일</time></a></li></ul><p class="more-links"><a href="https://blog.naver.com/cjdtkvh55" target="_blank" rel="noopener">네이버 블로그 전체 보기 ›</a></p></div></section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <a class="logo" href="../#">엠케이비젼학원</a>
-    <p>상호 엠케이비젼학원 · 대표 박윤준 · 사업자등록번호 561-99-01532 · 학원 등록번호 제7518호<br>
+    <a class="logo" href="../#"><span><i>엠케이</i>비젼학원</span></a>
+    <p>상호 엠케이비젼학원 · 대표 문경림 · 사업자등록번호 561-99-01532 · 학원 등록번호 제7518호<br>
     교습과정 보통교과·보습(영어, 수학) · 주소 경기도 수원시 장안구 대평로 86, 화이트쇼핑몰 5층 · 전화 <a href="tel:0507-1483-0272">0507-1483-0272</a></p>
-    <p>개인정보 보호책임자 대표 박윤준 · 0507-1483-0272 · 이 홈페이지는 상담 신청서를 받지 않습니다.</p>
+    <p>개인정보 보호책임자 대표 문경림 · 0507-1483-0272 · 이 홈페이지는 상담 신청서를 받지 않습니다.</p>
     <p>로고: 엠케이비젼학원 제공 · 사진: 엠케이비젼학원 블로그 · 지도: © OpenStreetMap 기여자</p>
     <p class="made">방문 통계는 쿠키 없이 모으며, 2026-12-30부터 구글 광고가 쿠키를 씁니다(<a href="https://mkvision.brandrium.kr/privacy.html">개인정보 처리방침</a>).</p>
     <p class="made">제작 브랜드리움 brandrium.kr</p>
