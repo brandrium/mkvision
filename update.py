@@ -279,6 +279,7 @@ open('index.html', 'w', encoding='utf-8').write(idx[:a] + '\n' + news + '\n' + i
 
 last = max([x['date'] for x in home] + [C['built']])
 urls = [(SITE, last), (SITE + 'blog/', last)] + [(f'{SITE}blog/{p["id"]}/', p['updated']) for p in D['posts']]
+urls += [(SITE + p, d) for p, d in C.get('pages', [])]  # site.json의 따로 만든 쪽(엠케이비젼 내신 분석지 12-29)
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                + ''.join(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n')
 json.dump({k: D[k] for k in ('naver', 'posts')}, open('blog/data.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
