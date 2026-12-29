@@ -233,7 +233,6 @@ h3{font-size:19px;font-weight:700}
 .y3 ul{list-style:none;display:inline-block;margin:26px 0 0;padding:0;text-align:left;font-weight:600}
 .y3 ul li{position:relative;padding:3px 0 3px 26px}
 .y3 ul li::before{content:"";position:absolute;left:3px;top:9px;width:13px;height:7px;border:solid var(--acc);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.y3-src{margin-top:32px;text-align:center;font-size:14px;color:var(--ink2)}
 .y3-cta{margin-top:18px;text-align:center}
 .y3 h3,.y3 div p,.y3 ul{transition:opacity .7s ease-out,translate .7s ease-out}
 .y3 .wait h3,.y3 .wait div p,.y3 .wait ul{opacity:0;translate:0 22px}
@@ -259,7 +258,9 @@ table{border-collapse:collapse;width:100%}
 .find{padding:28px 30px 32px;border-radius:14px;background:var(--bg2)}
 .find h3{font-size:18px}
 .find .subj{margin:16px 0 18px}
-.schs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.schs h4{margin:22px 0 10px;font-size:15px;font-weight:700;line-height:1.4;color:var(--acc)}
+.schs h4:first-child{margin-top:0}
+.schs div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .schs button{border:0;font:inherit;color:var(--ink);cursor:pointer;min-height:60px;padding:6px 4px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:700;line-height:1.35}
 .schs small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}
 .schs .has small{font-weight:700;color:var(--acc)}
@@ -279,7 +280,7 @@ table{border-collapse:collapse;width:100%}
 .sheet:hover .go{text-decoration:underline}
 .eg{margin-top:26px;font-size:15px;color:var(--ink2)}
 .eg a{color:var(--acc);font-weight:600}
-@media (max-width:860px){.schs{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}}
+@media (max-width:860px){.schs div{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}}
 @media (max-width:600px){.find{margin:0 -20px;padding:24px 20px 28px;border-radius:0}.sheet{grid-template-columns:1fr}.sheet .go{grid-column:1;grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.found>div{animation:none}}
 
@@ -525,7 +526,11 @@ table{border-collapse:collapse;width:100%}
 .year .head p{max-width:none}
 .y3-cta{margin-top:34px}
 .y3 h3{border-width:1.5px;box-shadow:0 10px 22px -16px rgba(58,51,145,.7)}
-.y3 div p{border-width:1.5px;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,.66) 78%);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+.y3 div p{border-width:1.5px;background:var(--disc);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+/* Step 1 원 세 개는 서로 하나씩 위에 올라가 맞물린다(12-29 학원 예시): 개념 > 고난도 > 유형 > 개념. 맨 위 개념 원에서 유형 원 자리만 옅게 파낸다 */
+.y3{--disc:radial-gradient(circle at 34% 24%,rgba(255,255,255,.92),rgba(246,245,252,.92) 78%)}
+.o3 p:first-child{z-index:1;border:0;background:none}
+.o3 p:first-child::before{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--acc);border-radius:50%;background:var(--disc);-webkit-mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px);mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px)}
 .y3 .o1 p{background:radial-gradient(circle at 32% 22%,#5b52b8,var(--acc) 56%,var(--acc-d));box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--acc),0 34px 50px -24px rgba(42,36,112,.75)}
 @media (min-width:1081px){
   .y3{position:relative}
@@ -579,6 +584,7 @@ table{border-collapse:collapse;width:100%}
   .y3 div p{transition-delay:calc(var(--d,0s) + .15s)}
   .y3 div p:nth-child(2){transition-delay:calc(var(--d,0s) + .28s)}
   .y3 div p:nth-child(3),.y3 ul{transition-delay:calc(var(--d,0s) + .41s)}
+  .y3 .o3 p:nth-child(2){transition-delay:calc(var(--d,0s) + .15s)}
   .y3>.wait::before{opacity:0}
   .subj::before{transition:transform .35s var(--ease)}
   .subj button{transition:color .2s}

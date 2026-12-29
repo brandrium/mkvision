@@ -363,7 +363,6 @@ h3{font-size:19px;font-weight:700}
 .y3 ul{list-style:none;display:inline-block;margin:26px 0 0;padding:0;text-align:left;font-weight:600}
 .y3 ul li{position:relative;padding:3px 0 3px 26px}
 .y3 ul li::before{content:"";position:absolute;left:3px;top:9px;width:13px;height:7px;border:solid var(--acc);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-.y3-src{margin-top:32px;text-align:center;font-size:14px;color:var(--ink2)}
 .y3-cta{margin-top:18px;text-align:center}
 .y3 h3,.y3 div p,.y3 ul{transition:opacity .7s ease-out,translate .7s ease-out}
 .y3 .wait h3,.y3 .wait div p,.y3 .wait ul{opacity:0;translate:0 22px}
@@ -389,7 +388,9 @@ table{border-collapse:collapse;width:100%}
 .find{padding:28px 30px 32px;border-radius:14px;background:var(--bg2)}
 .find h3{font-size:18px}
 .find .subj{margin:16px 0 18px}
-.schs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.schs h4{margin:22px 0 10px;font-size:15px;font-weight:700;line-height:1.4;color:var(--acc)}
+.schs h4:first-child{margin-top:0}
+.schs div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .schs button{border:0;font:inherit;color:var(--ink);cursor:pointer;min-height:60px;padding:6px 4px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:700;line-height:1.35}
 .schs small{display:block;font-size:13px;font-weight:500;color:var(--ink2)}
 .schs .has small{font-weight:700;color:var(--acc)}
@@ -409,7 +410,7 @@ table{border-collapse:collapse;width:100%}
 .sheet:hover .go{text-decoration:underline}
 .eg{margin-top:26px;font-size:15px;color:var(--ink2)}
 .eg a{color:var(--acc);font-weight:600}
-@media (max-width:860px){.schs{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}}
+@media (max-width:860px){.schs div{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}}
 @media (max-width:600px){.find{margin:0 -20px;padding:24px 20px 28px;border-radius:0}.sheet{grid-template-columns:1fr}.sheet .go{grid-column:1;grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.found>div{animation:none}}
 
@@ -655,7 +656,11 @@ table{border-collapse:collapse;width:100%}
 .year .head p{max-width:none}
 .y3-cta{margin-top:34px}
 .y3 h3{border-width:1.5px;box-shadow:0 10px 22px -16px rgba(58,51,145,.7)}
-.y3 div p{border-width:1.5px;background:radial-gradient(circle at 34% 24%,#fff,rgba(255,255,255,.66) 78%);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+.y3 div p{border-width:1.5px;background:var(--disc);box-shadow:0 20px 34px -26px rgba(58,51,145,.8)}
+/* Step 1 원 세 개는 서로 하나씩 위에 올라가 맞물린다(12-29 학원 예시): 개념 > 고난도 > 유형 > 개념. 맨 위 개념 원에서 유형 원 자리만 옅게 파낸다 */
+.y3{--disc:radial-gradient(circle at 34% 24%,rgba(255,255,255,.92),rgba(246,245,252,.92) 78%)}
+.o3 p:first-child{z-index:1;border:0;background:none}
+.o3 p:first-child::before{content:"";position:absolute;inset:0;z-index:-1;border:1.5px solid var(--acc);border-radius:50%;background:var(--disc);-webkit-mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px);mask:radial-gradient(circle at 215px 77px,rgba(0,0,0,.08) 76.5px,#000 77px)}
 .y3 .o1 p{background:radial-gradient(circle at 32% 22%,#5b52b8,var(--acc) 56%,var(--acc-d));box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--acc),0 34px 50px -24px rgba(42,36,112,.75)}
 @media (min-width:1081px){
   .y3{position:relative}
@@ -709,6 +714,7 @@ table{border-collapse:collapse;width:100%}
   .y3 div p{transition-delay:calc(var(--d,0s) + .15s)}
   .y3 div p:nth-child(2){transition-delay:calc(var(--d,0s) + .28s)}
   .y3 div p:nth-child(3),.y3 ul{transition-delay:calc(var(--d,0s) + .41s)}
+  .y3 .o3 p:nth-child(2){transition-delay:calc(var(--d,0s) + .15s)}
   .y3>.wait::before{opacity:0}
   .subj::before{transition:transform .35s var(--ease)}
   .subj button{transition:color .2s}
@@ -939,12 +945,12 @@ table{border-collapse:collapse;width:100%}
     </ol>
     <ol class="y3" data-y="수학" hidden>
       <li><h3><span>Step 1</span> 학기 중 전 영역 보강</h3>
-        <div class="o3"><p><b>개념</b>원리부터<br>이해하기</p><p><b>유형</b>문제의 시작점<br>스스로 찾기</p><p><b>서술형</b>풀이 과정<br>쓰고 설명하기</p></div></li>
+        <div class="o3"><p><b>개념</b>원리부터<br>이해하기</p><p><b>유형</b>문제의 시작점<br>스스로 찾기</p><p><b>고난도·서술형</b>발상을 끌어낸 후<br>풀이 완성하기</p></div></li>
       <li><h3><span>Step 2</span> 전 학년 실전 내신 돌입</h3>
         <div class="o1"><p><b>최소 4주</b>내신 기간<br>집중 특강</p></div>
         <ul><li>내신대비문제집·기출문제집 풀이</li><li>풀이 과정을 직접 써서 서술형 대비</li><li>오답 분석으로 자주 하는 실수 교정</li></ul></li>
       <li><h3><span>Step 3</span> 빠른 오답, 빠른 대비</h3>
-        <div class="o2"><p><b>원생별</b>시험지 복기와<br>학부모 상담</p><p><b>다음 시험 대비</b>개념·유형<br>커리큘럼</p></div></li>
+        <div class="o2"><p><b>원생별</b>시험지 복기와<br>학부모 상담</p><p><b>다음 시험 대비</b>탄탄한 개념<br>다양한 유형</p></div></li>
     </ol>
     <!--특강-->
     <p class="y3-cta" data-until="2027-02-28"><a class="btn pri" href="#special">2027 MK 윈터특강 자세히 보기</a></p>
@@ -956,7 +962,7 @@ table{border-collapse:collapse;width:100%}
       year.querySelector('.subj').addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         year.querySelectorAll('.subj button').forEach(x => x.setAttribute('aria-pressed', x === b));
-        year.querySelectorAll('.y3,.y3-src').forEach(x => x.hidden = x.dataset.y !== b.dataset.y);
+        year.querySelectorAll('.y3').forEach(x => x.hidden = x.dataset.y !== b.dataset.y);
       });
     })();
     </script>
@@ -972,8 +978,12 @@ table{border-collapse:collapse;width:100%}
     <div class="find">
       <h3>학교별 내신 분석지 찾기</h3>
       <div class="subj" role="group" aria-label="과목 고르기"><button type="button" data-k="영어" aria-pressed="true">영어</button><button type="button" data-k="수학" aria-pressed="false">수학</button></div>
-      <div class="schs" data-k="영어" role="group" aria-label="영어 학교 고르기"><button type="button" data-n="대평중학교" aria-pressed="true" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button><button type="button" data-n="천천고등학교" aria-pressed="false">천천고<small>준비 중</small></button><button type="button" data-n="수일고등학교" aria-pressed="false">수일고<small>준비 중</small></button><button type="button" data-n="대평고등학교" aria-pressed="false">대평고<small>준비 중</small></button></div>
-      <div class="schs" data-k="수학" role="group" aria-label="수학 학교 고르기" hidden><button type="button" data-n="대평중학교" aria-pressed="false" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button><button type="button" data-n="천천고등학교" aria-pressed="false">천천고<small>준비 중</small></button><button type="button" data-n="수일고등학교" aria-pressed="false">수일고<small>준비 중</small></button><button type="button" data-n="대평고등학교" aria-pressed="false">대평고<small>준비 중</small></button><button type="button" data-n="동원동우고등학교" aria-pressed="false">동원동우고<small>준비 중</small></button></div>
+      <div class="schs" data-k="영어">
+        <h4>중등</h4><div role="group" aria-label="영어 중등 학교 고르기"><button type="button" data-n="대평중학교" aria-pressed="true" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button></div>
+        <h4>고등</h4><div role="group" aria-label="영어 고등 학교 고르기"><button type="button" data-n="천천고등학교" aria-pressed="false">천천고<small>준비 중</small></button><button type="button" data-n="수일고등학교" aria-pressed="false">수일고<small>준비 중</small></button><button type="button" data-n="대평고등학교" aria-pressed="false">대평고<small>준비 중</small></button></div></div>
+      <div class="schs" data-k="수학" hidden>
+        <h4>중등</h4><div role="group" aria-label="수학 중등 학교 고르기"><button type="button" data-n="대평중학교" aria-pressed="false" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button></div>
+        <h4>고등</h4><div role="group" aria-label="수학 고등 학교 고르기"><button type="button" data-n="천천고등학교" aria-pressed="false">천천고<small>준비 중</small></button><button type="button" data-n="수일고등학교" aria-pressed="false">수일고<small>준비 중</small></button><button type="button" data-n="대평고등학교" aria-pressed="false">대평고<small>준비 중</small></button><button type="button" data-n="동원동우고등학교" aria-pressed="false">동원동우고<small>준비 중</small></button></div></div>
     </div>
     <div class="found" aria-live="polite">
       <div data-r="영어|대평중학교"><h3>대평중학교 영어 내신 분석지 총 <em>1</em>건</h3><a class="sheet" href="naesin/daepyeong-m1-2026-2-en/"><b>1학년 · 2026학년도 2학기 정기시험</b><span class="d">난이도 중상 <span class="lv" role="img" aria-label="6단계 중 4번째"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></span><span class="t">개수형·조건 영작·지문 속 동의어·반의어 선택 유형이 까다로워 점수를 갈랐습니다. 추가 지문 3개와 본문 4개의 방대한 시험 범위로, 주어진 내용을 이해하는 힘과 추론 능력을 동시에 점검했습니다.</span><span class="go">자세히 보기 ›</span></a></div>
@@ -987,7 +997,7 @@ table{border-collapse:collapse;width:100%}
       const box = document.getElementById('archive'), all = q => [...box.querySelectorAll(q)], press = (b, on) => b.setAttribute('aria-pressed', on);
       box.querySelector('.find').addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
-        const k = b.dataset.k || b.parentNode.dataset.k, was = box.querySelector('.schs:not([hidden]) [aria-pressed=true]');
+        const k = b.closest('[data-k]').dataset.k, was = box.querySelector('.schs:not([hidden]) [aria-pressed=true]');
         all('.subj button').forEach(x => press(x, x.dataset.k === k));
         all('.schs').forEach(x => x.hidden = x.dataset.k !== k);
         const list = all('.schs:not([hidden]) button'), pick = b.dataset.n ? b : list.find(x => x.dataset.n === was.dataset.n) || list[0], n = pick.dataset.n;
