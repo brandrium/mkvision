@@ -7,18 +7,9 @@
  "blog": "https://blog.naver.com/cjdtkvh55",
  "rss": "https://rss.blog.naver.com/cjdtkvh55.xml",
  "posts": "https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec?a=posts&site=mkvision",
+ "content": "https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec?a=content&site=mkvision",
  "built": "2026-12-29",
  "news": "학원 소식",
- "pages": [
-  [
-   "naesin/daepyeong-m1-2026-2-en/",
-   "2026-12-29"
-  ],
-  [
-   "naesin/daepyeong-m2-2026-2-ma/",
-   "2026-12-29"
-  ]
- ],
  "skip": [
   "2027 실전 모의고사 집중 특강"
  ],
@@ -26,5 +17,15 @@
   "영어공부",
   "수학공부",
   "MK소식"
+ ],
+ "pages": [
+  [
+   "naesin/daepyeong-m2-2026-2-ma/",
+   "2026-12-29"
+  ],
+  [
+   "naesin/daepyeong-m1-2026-2-en/",
+   "2026-12-29"
+  ]
  ]
 }

@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -I content.py
+        continue-on-error: true
       - run: python3 -I update.py
       - name: commit
         env:

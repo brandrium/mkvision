@@ -663,6 +663,13 @@ table{border-collapse:collapse;width:100%}
   .y3>li:nth-child(2){--d:.3s}
   .y3>li:nth-child(3){--d:.6s}
 }
+/* 학년별 수업: 세 칸일 때 같은 배지는 같은 높이에서 시작한다(모르는 브라우저는 예전처럼 칸마다 따로) */
+@media (min-width:861px){
+  @supports (grid-template-rows:subgrid){
+    .cls li{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+    .plan{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  }
+}
 /* 학교 고르기 */
 .schs button{transition:background .2s,color .2s,box-shadow .2s,translate .2s}
 .schs [aria-pressed=true]{background:var(--acc);color:#fff;box-shadow:0 14px 24px -16px rgba(18,38,89,.9)!important}
@@ -744,6 +751,10 @@ table{border-collapse:collapse;width:100%}
 @keyframes wm{from{opacity:0}}
 @keyframes mark{from{background-size:0 max(2px,.1em)}}
 @keyframes fade{from{opacity:0}}
+
+.pop h2 b{font-weight:inherit}
+.pop.one .pop-p button{display:none}
+p.strip{margin:0}
 </style>
 </head>
 <body>
@@ -753,11 +764,11 @@ table{border-collapse:collapse;width:100%}
   <div class="wrap">
     <a class="logo" href="#"><img src="img/logo-2.png" width="162" height="134" alt=""><span><i>엠케이</i>비젼학원</span></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#grades">학년별 수업</a><a href="#exam">내신 대비</a><a href="#archive">내신 분석지</a><a href="#fee">시간표·교습비</a><a href="#booking">상담 안내</a><a href="#news">학원 소식</a><a href="#location">오시는 길</a>
+      <a href="#grades">학년별 수업</a><a href="#fee">시간표·교습비</a><a href="#exam">내신 대비</a><a href="#archive">내신 분석지</a><a href="#booking">상담 안내</a><a href="#news">학원 소식</a><a href="#location">오시는 길</a>
     </nav>
     <a class="btn sm tel" href="tel:0507-1483-0272" data-call>전화 0507-1483-0272</a>
     <details class="menu"><summary aria-label="전체 메뉴"><i></i></summary>
-      <nav aria-label="전체 메뉴"><a href="#grades">학년별 수업</a><a href="#exam">내신 대비</a><a href="#archive">내신 분석지</a><a href="#fee">시간표·교습비</a><a href="#booking">상담 안내</a><a href="#news">학원 소식</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a></nav>
+      <nav aria-label="전체 메뉴"><a href="#grades">학년별 수업</a><a href="#fee">시간표·교습비</a><a href="#exam">내신 대비</a><a href="#archive">내신 분석지</a><a href="#booking">상담 안내</a><a href="#news">학원 소식</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a></nav>
     </details>
   </div>
   <dialog class="call" id="call" aria-labelledby="call-t"><div>
@@ -785,9 +796,10 @@ table{border-collapse:collapse;width:100%}
   })();
   </script>
 </header>
-<!--특강-->
+<!--notices-->
 <a class="strip" href="#special" data-until="2027-02-28"><b>공지</b><span>2027 초·중·고 윈터 특강 <span class="nw">12.21 ~ 2.28</span></span><span class="go">자세히 ›</span></a>
-<!--/특강-->
+<!--/notices-->
+<script>function dropPast() { document.querySelectorAll('[data-until]').forEach(e => { if (Date.now() > Date.parse(e.dataset.until + 'T23:59:59+09:00')) e.remove(); }); } dropPast();</script>
 
 <main id="main">
 <section class="hero" aria-labelledby="hero-t">
@@ -814,32 +826,7 @@ table{border-collapse:collapse;width:100%}
         <div class="ask-line"><p><a href="#winter">대상·교습비 보기</a><a href="img/poster-winter.webp" id="pop-open">포스터 보기</a></p>
         <div class="btns"><a class="btn sm pri" href="tel:0507-1483-0272" data-call>전화 문의</a><a class="btn sm" href="https://open.kakao.com/o/sVJfqnJh" target="_blank" rel="noopener">카톡 문의</a></div></div>
       </div>
-      <dialog class="pop" id="pop" aria-labelledby="pop-t" data-until="2027-02-28"><div>
-        <div class="pop-h"><h2 id="pop-t">2027 겨울방학 특강 <span id="pop-n" aria-live="polite">1/2</span></h2><button type="button" id="pop-day">오늘 하루 보지 않기</button></div>
-        <div class="pop-p"><button type="button" data-go="-1" aria-label="이전 포스터">‹</button><div class="posters"><a href="img/poster-winter.webp" target="_blank" rel="noopener"><img src="img/poster-winter.webp" width="891" height="1260" alt="윈터 특강 포스터 크게 보기"></a><a href="img/poster-camp.webp" target="_blank" rel="noopener"><img src="img/poster-camp.webp" width="1123" height="1587" alt="겨울방학 집중특강 포스터 크게 보기"></a></div><button type="button" data-go="1" aria-label="다음 포스터">›</button></div>
-        <div class="pop-b"><a class="btn sm pri" href="tel:0507-1483-0272" data-call>전화 문의</a><button type="button" class="btn sm" id="pop-x" autofocus>닫기</button></div>
-      </div></dialog>
-      <script>function dropPast() { document.querySelectorAll('[data-until]').forEach(e => { if (Date.now() > Date.parse(e.dataset.until + 'T23:59:59+09:00')) e.remove(); }); } dropPast();</script>
-      <script>
-      (() => {
-        /* 저절로 뜨지 않는 때: '오늘 하루 보지 않기'를 누른 날, #시간표처럼 볼 곳을 정해 들어온 때 */
-        const pop = document.getElementById('pop'), today = new Date().toLocaleDateString('sv');
-        if (!pop || !pop.showModal) return; /* 옛 브라우저에서 '포스터 보기'는 그림을 바로 연다 */
-        const store = v => { try { return v ? localStorage.setItem('mk-pop', v) : localStorage.getItem('mk-pop'); } catch (e) { return null; } };
-        const row = pop.querySelector('.posters');
-        const at = () => Math.round(row.scrollLeft / row.clientWidth) || 0, all = row.children.length;
-        const count = () => { const t = at() + 1 + '/' + all, n = document.getElementById('pop-n'); if (n.textContent !== t) n.textContent = t; };
-        const show = () => { pop.showModal(); row.scrollTo({ left: 0, behavior: 'instant' }); count(); };
-        row.addEventListener('scroll', count);
-        document.getElementById('pop-open').addEventListener('click', e => { e.preventDefault(); show(); });
-        pop.addEventListener('click', e => {
-          if (e.target.id === 'pop-day') store(today);
-          if (e.target.dataset.go) row.scrollTo({ left: (at() + +e.target.dataset.go + all) % all * row.clientWidth }); /* 마지막 장 다음은 첫 장 */
-          else if (e.target === pop || e.target.closest('button,[data-call]')) pop.close();
-        });
-        if (!location.hash && store() !== today) document.addEventListener('DOMContentLoaded', show);
-      })();
-      </script>
+      <script>dropPast();</script>
       <!--/특강-->
 </div>
 
@@ -861,19 +848,19 @@ table{border-collapse:collapse;width:100%}
     <div class="cls">
       <div class="en">
         <div class="subj-h"><h3>영어</h3><span>35년 경력 원장과 강사진의 종합 관리</span></div>
-        <ul>
+        <ul><!--lessons-영어-->
           <li><h4>초등 영어</h4><dl class="plan"><div><dt>학습 목표</dt><dd>중등 내신으로 넘어가기 위한 <strong>5대 영역 균형</strong> 잡기</dd></div><div><dt>교재 구성</dt><dd>듣기/어법/독해 주교재 + 개인별 <strong>아라보카 연동 단어책</strong> + 기초 문장 구조 영작 훈련 워크북</dd></div><div><dt>수업 및 관리 방식</dt><dd>주 2회 수업(1일차 듣기+문법 / 2일차 독해+문법)의 체계적 루틴으로 전 영역을 고르게 학습합니다. 금요일에는 개인별 단어장과 영작 훈련서를 지참해 어휘 암기와 기본 어순 배열 능력을 <strong>현장 구두 테스트</strong>로 직접 확인받고, <strong>당일 오답 교정</strong>까지 마친 뒤 하원합니다.</dd></div></dl></li>
           <li><h4>중등 영어</h4><dl class="plan"><div><dt>학습 목표</dt><dd>학교별 내신 시험의 까다로운 <strong>서술형 영작과 어법 문항</strong>을 뚫어내고, 중3까지 어법과 문장 구조의 뼈대 구축</dd></div><div><dt>교재 구성</dt><dd>듣기/어법/독해 주교재 + 개인별 아라보카 연동 단어책 + 기초 문장 구조 <strong>영작 훈련 워크북</strong><br>어법은 레벨에 따라 〈그래머온〉, 〈브릭스 중학그래머〉, 〈어법끝 스타트〉 등에서 한 권으로 공부합니다.</dd></div><div><dt>수업 및 관리 방식</dt><dd>주 2회 수업(1일차 듣기+문법 / 2일차 독해+문법)의 체계적 루틴을 바탕으로 실전 독해에 쓰이는 어법을 <strong>반복 누적 학습</strong>하며 내신 감각을 끌어올립니다. 금요일에는 개인별 단어장과 영작 훈련서를 병행해 <strong>조건 영작 감점 요인</strong>을 현장에서 선생님과 교정합니다.</dd></div></dl></li>
           <li><h4>고등 영어</h4><dl class="plan"><div><dt>학습 목표</dt><dd>길고 복잡한 수능/모의고사 지문을 정확히 해석, 이해하는 <strong>syntax 분석력</strong>과 내신 등급을 가르는 고난도 어법, 서술형 완성</dd></div><div><dt>교재 구성</dt><dd><strong>〈어법끝〉 시리즈</strong> + 모의고사/수능 실전 독해 교재 + 개인별 심화 단어 교재 + 고등 서술형 영작 훈련서</dd></div><div><dt>수업 및 관리 방식</dt><dd>〈어법끝〉 시리즈로 수능과 내신에 출제되는 모든 어법 포인트를 체계적으로 반복 정리하고, 모의고사 독해 수업을 통해 ‘빠르게’가 아닌 <strong>‘정확히’ 읽는 훈련</strong>을 진행합니다. 매 수업 개인별 심화 어휘 암기 테스트와 <strong>서술형 영작 첨삭</strong>을 진행해 모의고사와 내신, 두 마리 토끼를 모두 잡습니다.</dd></div></dl></li>
-        </ul>
+          <!--/lessons-영어--></ul>
       </div>
       <div class="ma">
         <div class="subj-h"><h3>수학</h3><span>당일 채점 · 1:1 오답 첨삭</span></div>
-        <ul>
+        <ul><!--lessons-수학-->
           <li><h4>초등 수학</h4><dl class="plan"><div><dt>학습 목표</dt><dd>기초 연산을 탄탄히 익히고, 수학적 표현 능력과 수학에 대한 자신감 기르기</dd></div><div><dt>교재 구성</dt><dd>연산교재 + 개념교재 + 유형교재 + 심화교재</dd></div><div><dt>수업 및 관리 방식</dt><dd>실생활 속 친숙한 예시로 기초 개념을 이해하며 낯선 숫자와 자연스럽게 친해집니다. 꾸준한 연산 연습으로 정확도를 높이고, 생각한 과정을 말과 식으로 표현하며 수학적 사고력을 키웁니다.</dd></div></dl></li>
           <li><h4>중등 수학</h4><dl class="plan"><div><dt>학습 목표</dt><dd>기초 개념을 탄탄히 다지고, 문제를 해결하는 발상력과 서술 능력 기르기</dd></div><div><dt>교재 구성</dt><dd>개념교재 + 유형교재 + 심화교재 + 내신대비문제집 + 기출문제집</dd></div><div><dt>수업 및 관리 방식</dt><dd>공식을 외우기 전에 원리부터 이해하고, 유형별 학습으로 “이 문제는 어떻게 시작할까?”를 스스로 떠올리는 힘을 키웁니다. 풀이 과정을 직접 쓰고 설명하며 서술형에 대비하고, 오답 분석으로 자주 하는 실수를 바로잡습니다.</dd></div></dl></li>
           <li><h4>고등 수학</h4><dl class="plan"><div><dt>학습 목표</dt><dd>심화 개념부터 초고난도 문제까지 접근하는 발상을 익히고, 실전 문제 해결력 완성하기</dd></div><div><dt>교재 구성</dt><dd>개념교재 + 유형교재 + 심화·고난도교재 + 내신대비문제집 + 내신·모의고사 기출문제</dd></div><div><dt>수업 및 관리 방식</dt><dd>개념이 어떻게 연결되는지 깊이 있게 이해하고, 조건을 해석해 풀이의 실마리를 찾는 훈련을 합니다. 초고난도 문제는 여러 접근법을 비교하며 스스로 발상하는 힘을 기르고, 내신과 수능 일정에 맞춘 기출 분석·오답 관리로 실전 감각을 완성합니다.</dd></div></dl></li>
-        </ul>
+          <!--/lessons-수학--></ul>
       </div>
     </div>
       </div></details>
@@ -912,7 +899,7 @@ table{border-collapse:collapse;width:100%}
     </ul>
     <!--특강-->
     <div class="winter" id="winter" data-until="2027-02-28">
-      <h3 class="tbl-h">겨울방학 특강 교습비 <span>2026년 12월 21일 ~ 2027년 2월 28일 <span class="nw">전체 기간 ·</span> <span class="nw">한 과목 기준</span></span></h3>
+      <h3 class="tbl-h">겨울방학 특강 교습비 <span class="nw">1개월 · 한 과목 기준</span></h3>
       <div class="fees">
         <div class="fee"><h4>중등</h4><ul><li><span>영어</span><b>241,680원</b></li><li><span>수학</span><b>241,680원</b></li></ul></div>
         <div class="fee"><h4>고등</h4><ul><li><span>영어</span><b>256,500원</b></li><li><span>수학</span><b>256,500원</b></li></ul></div>
@@ -986,7 +973,7 @@ table{border-collapse:collapse;width:100%}
       <p>수원 정자동 인근 주요 중·고등학교의 영어·수학 내신 출제 유형과 경향을 영역별로 분석한 MK 내신 아카이브입니다. 매 학기 심화하는 우리 아이 학교의 출제 기조 변화를 직접 살펴보세요.</p>
     </div>
     <div class="find">
-      <h3>학교별 내신 분석지 찾기</h3>
+      <h3>학교별 내신 분석지 찾기</h3><!--schools-->
       <div class="subj" role="group" aria-label="과목 고르기"><button type="button" data-k="영어" aria-pressed="true">영어</button><button type="button" data-k="수학" aria-pressed="false">수학</button></div>
       <div class="schs" data-k="영어">
         <h4>중등</h4><div role="group" aria-label="영어 중등 학교 고르기"><button type="button" data-n="대평중학교" aria-pressed="true" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button></div>
@@ -994,12 +981,12 @@ table{border-collapse:collapse;width:100%}
       <div class="schs" data-k="수학" hidden>
         <h4>중등</h4><div role="group" aria-label="수학 중등 학교 고르기"><button type="button" data-n="대평중학교" aria-pressed="false" class=has>대평중<small>1건</small></button><button type="button" data-n="명인중학교" aria-pressed="false">명인중<small>준비 중</small></button><button type="button" data-n="송원중학교" aria-pressed="false">송원중<small>준비 중</small></button><button type="button" data-n="영복여자중학교" aria-pressed="false">영복여중<small>준비 중</small></button><button type="button" data-n="수성중학교" aria-pressed="false">수성중<small>준비 중</small></button><button type="button" data-n="천천중학교" aria-pressed="false">천천중<small>준비 중</small></button><button type="button" data-n="율전중학교" aria-pressed="false">율전중<small>준비 중</small></button></div>
         <h4>고등</h4><div role="group" aria-label="수학 고등 학교 고르기"><button type="button" data-n="천천고등학교" aria-pressed="false">천천고<small>준비 중</small></button><button type="button" data-n="수일고등학교" aria-pressed="false">수일고<small>준비 중</small></button><button type="button" data-n="대평고등학교" aria-pressed="false">대평고<small>준비 중</small></button><button type="button" data-n="동원동우고등학교" aria-pressed="false">동원동우고<small>준비 중</small></button></div></div>
-    </div>
-    <div class="found" aria-live="polite">
+    <!--/schools--></div>
+    <div class="found" aria-live="polite"><!--found-->
       <div data-r="영어|대평중학교"><h3>대평중학교 영어 내신 분석지 총 <em>1</em>건</h3><a class="sheet" href="naesin/daepyeong-m1-2026-2-en/"><b>1학년 · 2026학년도 2학기 정기시험</b><span class="d">난이도 최상 <span class="lv" role="img" aria-label="6단계 중 6번째"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></span><span class="t">개수형·조건 영작·지문 속 동의어·반의어 선택 유형이 까다로워 점수를 갈랐습니다. 추가 지문 3개와 본문 4개의 방대한 시험 범위로, 주어진 내용을 이해하는 힘과 추론 능력을 동시에 점검했습니다.</span><span class="go">자세히 보기 ›</span></a></div>
       <div data-r="수학|대평중학교" hidden><h3>대평중학교 수학 내신 분석지 총 <em>1</em>건</h3><a class="sheet" href="naesin/daepyeong-m2-2026-2-ma/"><b>2학년 · 2026학년도 2학기 정기시험</b><span class="d">난이도 상 <span class="lv" role="img" aria-label="6단계 중 5번째"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></span><span class="t">외심·내심, 이등변삼각형처럼 매년 나오는 유형은 유지됐지만 사각형 비중이 커졌습니다. 보조선과 넓이비를 떠올려야 하는 문항에서 풀이 시간이 상당히 필요했을 시험이었습니다.</span><span class="go">자세히 보기 ›</span></a></div>
       <div data-r="" hidden><h3></h3><p>분석지를 준비하고 있습니다. 시험 범위와 대비 방법은 전화나 카톡으로 물어보세요.</p></div>
-    </div>
+    <!--/found--></div>
     <p class="eg">학교별 시험 일정과 범위는 학원 블로그에도 올립니다. 예: <a href="https://blog.naver.com/cjdtkvh55/224496246481" target="_blank" rel="noopener">대평중1·명인중1 시험 범위 문법 정리</a> (2026.11.28)</p>
     <script>
     (() => {
@@ -1134,6 +1121,71 @@ table{border-collapse:collapse;width:100%}
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } }), { threshold: .2 });
   document.querySelectorAll('.head,.ways,.y3,.y3>li').forEach(x => { x.classList.add('wait'); io.observe(x); });
+})();
+</script>
+<dialog class="pop" id="pop" aria-labelledby="pop-t"><div>
+  <div class="pop-h"><h2><b id="pop-t"></b> <span id="pop-n" aria-live="polite"></span></h2><button type="button" id="pop-day">오늘 하루 보지 않기</button></div>
+  <div class="pop-p"><button type="button" data-go="-1" aria-label="이전 포스터">‹</button><div class="posters"><!--posters--><a href="img/poster-winter.webp" target="_blank" rel="noopener" data-p="img/poster-winter.webp" data-t="2027 윈터 특강" data-until="2027-02-28"><img src="img/poster-winter.webp" width="891" height="1260" alt="2027 윈터 특강 포스터 크게 보기"></a><a href="img/poster-camp.webp" target="_blank" rel="noopener" data-p="img/poster-camp.webp" data-t="2027 겨울방학 집중특강" data-until="2027-02-28"><img src="img/poster-camp.webp" width="1123" height="1587" alt="2027 겨울방학 집중특강 포스터 크게 보기"></a><!--/posters--></div><button type="button" data-go="1" aria-label="다음 포스터">›</button></div>
+  <div class="pop-b"><a class="btn sm pri" href="tel:0507-1483-0272" data-call>전화 문의</a><button type="button" class="btn sm" id="pop-x" autofocus>닫기</button></div>
+</div></dialog>
+<script>
+(() => {
+  /* 공지 띠와 포스터는 학원이 관리 페이지에서 고친다. 새벽마다 이 파일에 적히고, 그 뒤에 바꾼 것은 LIVE에서 읽어 바로 바꾼다 */
+  const LIVE = 'https://script.google.com/macros/s/AKfycbwMH25zxMPfCee-ihvxvfSJadl7ax9w0LQVM45x92gpTD-hn07Op95IHHl4w7Oa7Vh88Q/exec?a=notice&site=mkvision';
+  const $ = id => document.getElementById(id), pop = $('pop'), row = pop.querySelector('.posters');
+  const day = new Date().toLocaleDateString('sv', { timeZone: 'Asia/Seoul' }), on = x => (!x.from || x.from <= day) && (!x.to || day <= x.to);
+  const store = v => { try { return v ? localStorage.setItem('mk-pop', v) : localStorage.getItem('mk-pop'); } catch (e) { return null; } };
+  const at = () => Math.min(Math.round(row.scrollLeft / row.clientWidth) || 0, row.children.length - 1);
+  const count = () => {
+    const i = at(), all = row.children.length; if (i < 0) return;
+    [['pop-t', row.children[i].dataset.t], ['pop-n', all > 1 ? i + 1 + '/' + all : '']].forEach(([k, t]) => { if ($(k).textContent !== t) $(k).textContent = t; });
+    pop.classList.toggle('one', all < 2);
+  };
+  const top = () => { row.scrollTo({ left: 0, behavior: 'instant' }); count(); };
+  const show = () => { if (row.children.length && !pop.open) { pop.showModal(); top(); } };
+  /* 저절로 뜨지 않는 때: '오늘 하루 보지 않기'를 누른 날, #시간표처럼 볼 곳을 정해 들어온 때, 옛 브라우저 */
+  const auto = () => { if (pop.showModal && !location.hash && store() !== day) show(); };
+  row.addEventListener('scroll', count);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#pop-open,a[href="#pop"]');
+    if (a && pop.showModal && row.children.length) { e.preventDefault(); show(); } /* 포스터가 없거나 옛 브라우저면 '포스터 보기'는 그림을 바로 연다 */
+  });
+  pop.addEventListener('click', e => {
+    const n = row.children.length;
+    if (e.target.id === 'pop-day') store(day);
+    if (e.target.dataset.go) row.scrollTo({ left: (at() + +e.target.dataset.go + n) % n * row.clientWidth }); /* 마지막 장 다음은 첫 장 */
+    else if (e.target === pop || e.target.closest('button,[data-call]')) pop.close();
+  });
+  dropPast(); count(); auto();
+
+  const make = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
+  const strip = x => {
+    const a = make(x.link ? 'a' : 'p', 'strip'); a.append(make('b', '', '공지'), make('span', '', x.text));
+    if (x.link) { a.href = x.link; a.append(make('span', 'go', '자세히 ›')); if (x.link.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; } }
+    return a;
+  };
+  const poster = x => {
+    const a = make('a'), i = make('img'); a.target = '_blank'; a.rel = 'noopener'; a.dataset.p = x.photo; a.dataset.t = x.title;
+    a.href = i.src = x.photo.startsWith('img/') ? x.photo : 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(x.photo) + '=w1600';
+    if (x.w && x.h) { i.width = x.w; i.height = x.h; }
+    i.alt = x.title + ' 포스터 크게 보기'; a.append(i); return a;
+  };
+  if (LIVE) fetch(LIVE).then(r => r.json()).then(j => {
+    if (!j.ok) return;
+    if (j.notices) {
+      const was = [...document.querySelectorAll('.strip')], want = j.notices.filter(x => on(x) && /^(#[a-z]+|blog\/|https:\/\/.*)?$/.test(x.link));
+      if (JSON.stringify(want.map(x => [x.text, x.link])) !== JSON.stringify(was.map(a => [a.children[1].textContent, a.getAttribute('href') || '']))) {
+        was.forEach(a => a.remove()); document.querySelector('header.top').after(...want.map(strip));
+      }
+    }
+    if (j.posters) {
+      const was = [...row.children], want = j.posters.filter(on);
+      if (JSON.stringify(want.map(x => [x.photo, x.title])) !== JSON.stringify(was.map(a => [a.dataset.p, a.dataset.t]))) {
+        row.replaceChildren(...want.map(poster));
+        if (!want.length) pop.close(); else if (pop.open) top(); else if (!was.length) auto();
+      }
+    }
+  }).catch(() => {}); /* 서버가 멈춰도 새벽에 적힌 내용은 그대로 보인다 */
 })();
 </script>
 <script src="https://brandrium.kr/t.js" data-site="mkvision" defer></script>
